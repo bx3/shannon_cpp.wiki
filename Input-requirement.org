@@ -1,0 +1,30 @@
+For noisy input reads, Rcorrector is recommanded prior to Shannon processing https://github.com/mourisl/Rcorrector
+
+Input can take a single-ended FASTA file or a pair-ended FASTA file or a mix of both.
+
+all reads need to be single-lined fasta file (multiline not supported)
+So, it should look like this
+```
+>ABC
+AGTGCGGCTTTCGTATTTGCTGCTCGTGTTTACTCTCACAAACTTGACCTGCACGCCAAAGAGATGCTTCTTGTGGAACTCGACA
+>ABC2
+AGTGCGGCTTTCGTATTTGCTGCTCGTGTTTACTCTCACAAACTTGACCTGCACGCCAAAGAGATGCTTCTTGTGGAACTCGACA
+```
+Instead of
+```
+>ABC
+AGTGCGGCTTTCGTATTTGCTGCTCGTGTTTACTCTC
+ACAAACTTGACCTGCACGCCAAAGAGATGCTTCTTGT
+GGAACTCGACA
+>ABC2
+AGTGCGGCTTTCGTATTTGCTGCTCGTGTTTACTCTC
+ACAAACTTGACCTGCACGCCAAAGAGATGCTTCTTGT
+GGAACTCGACA
+```
+Some useful command for converting fastq to fasta at [[https://gif.biotech.iastate.edu/converting-fastq-fasta][here]]
+
+Command to convert multiline fasta to single line fasta 
+```
+awk '/^>/ {printf("\n%s\n",$0);next; } { printf("%s",$0);} END {printf("\n");}' < input | tail -n +2 > output
+```
+where you specify input and output.
