@@ -1,0 +1,13 @@
+* Download
+Shannon Cpp RNA seq is supported for Linux operating system, and has been tested on Ubuntu 16.04 and Centos 7.3. Download the binary file here; or follow installation instruction below.
+
+* Other software required from Shannon
+** Jellyfish (version 2) 
+tested on 2.2.9, but any higher 2.x.x would work).
+
+Obtaining a jellyfish version 2.x.x release [[https://github.com/gmarcais/Jellyfish/releases][here]], then follow installation instructions from [[http://www.genome.umd.edu/jellyfish.html][Jellyfish]]
+
+* Installing Shannon
+
+
+
