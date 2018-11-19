@@ -10,6 +10,11 @@ Following **Download** sidebar on the right to obtain **binary** or **install Sh
 
 ***
 
+See **Shannon Command** sidebar on the right to see all supported operation. For a quick start, see below
+
+
+***
+
 
 Run Shannon on **single-ended** data to reconstruct RNA seq
 ```
