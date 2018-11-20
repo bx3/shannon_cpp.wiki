@@ -21,13 +21,6 @@ Shannon performs denovo transcriptome assembly by first partitioning reads into 
 
 # Command option 
 
-- [shannon](#shannon)
-- [partition](#partition)
-- [multi-bridge](#multi-bridge)
-- [sparse-flow](#sparse-flow)
-- [multi-graph](#multi-graph)
-- [find-rep](#find-rep)
-
 ### CMD\<shannon>
 Run all procedures discussed above. Details of each command are explained below.
 
