@@ -1,4 +1,5 @@
-type ./Shannon_RNASeq_Cpp to see all commands
+# Brief Introduction
+type **Shannon_RNASeq_Cpp** on command line to see all options (prompts pasted below)
 
 ```
 Usage: Shannon_D_RNA_seq <CMD> arguments
@@ -11,19 +12,58 @@ sparse-flow         run sparse-flow algorithm for one component
 find-rep            Reduce redundant reconstructed transcripts after sparse-flow
 custom              use json configuration file
 
-Usage: Shannon_D_RNA_seq <CMD> --help to see options
+Usage: Shannon_D_RNA_seq <CMD> --help to see options available for each subcommand
 ```
+
+Shannon performs denovo transcriptome assembly by first partitioning reads into components, which can be independently run with CMD\<partition>. Shannon then builds a de-bruijn graph for each component and runs CMD\<multi-bridge> on the graph to get a list of smaller graphs; for every smaller graph, Shannon run CMD\<sparse-flow> to reconstruct transcripts. To process all components at the same time, CMD\<multi-graph> spawns multiple processes to facilitate parallel computing. At this step, Shannon has obtained reconstructed transcriptome and it uses CMD\<find-rep> to remove redundancy. 
+
+
+
+# Command option 
+
+- [shannon](#shannon)
+- [partition](#partition)
+- [multi-bridge](#multi-bridge)
+- [sparse-flow](#sparse-flow)
+- [multi-graph](#multi-graph)
+- [find-rep](#find-rep)
 
 ### CMD\<shannon>
-Shannon performs denovo transcriptome assembly by first partitioning reads into components, which can be individually run with CMD\<partition>. Shannon then builds a de-bruijn graph for each component and runs CMD\<multi-bridge> and CMD\<sparse-flow> on that graph. To process all components at the same time, CMD\<multi-graph> spawns multiple processes to facilitate parallel computing. At this step, Shannon has obtained reconstructed transcriptome and it uses CMD\<find-rep> to remove redundancy.
+Run all procedures discussed above. Details of each command are explained below.
+
+
+***
+
 
 ### CMD\<partition>
-Given a large noisy fasta-reads, CMD\<partition> performs error correction, and partitions the reads into multiple components. Each component contains two files, a kmer file which holds all error-corrected kmer and read files which selectively include original input reads for that component depending on the partition algorithm.
+Given a large noisy fasta-reads, CMD\<partition> performs error correction, and partitions the reads into multiple components. **Every component has an index**. Each component contains two types of files: kmer and reads file. A kmer file is placed at **output_path/components_kmer**, which holds all error-corrected kmer; several read files are placed at at **output_path/components_reads**, which selectively include original input reads for that component depending on the partition algorithm. 
 
+
+For single-ended reads
 ```
-./Shannon_RNASeq_Cpp partition -l read_length -s path_to_pair_ended_read_1 -o output_path
+./Shannon_RNASeq_Cpp partition -l read_length -s path_to_single_ended_read -o output_path
 ```
-For all components, kmer files are stored together at **output_path/components_kmer**, read files are stored together at **output_path/components_reads**.
+
+For paired-end reads
+```
+./Shannon_RNASeq_Cpp partition -i read_length_p1 read_length_p2 -p path_to_pair_ended_read_1 path_to_pair_ended_read_2 -o output_dir
+```
+
+
+#### More Details on error correction and partition
+Contig are formed by extending high occurrence kmer from left and right side. Whenever a new contig is formed, Shannon 
+locates the most similar previously accepted contig by counting a number of common r-mer (r<k). Then a threshold(0.5) is used to compare the number of common bases between the new and the most similar contigs.
+
+With filtered contigs, graphs are built where each node represents a contig, and each edge representing a number of common (k-1)mer between any two error-corrected contigs. If there is 0 common (k-1)mer between two contigs, then no connection is made. After the node connecting stage, nodes coming from related gene are grouped together, creating multiple connected component. Usually there are components with large size and dense connection, so a Graph partition software (METIS) is applied to graph, making the graph reasonable for computer to process.
+
+#### Where error corrected kmer and reads files come from
+After partitioning, as described above, each component contains a kmer file and reads file, where kmers come from some contigs from "contig" file under output directory; "contig_filtered.fasta" is a subset of "contig" file, representing trusted contigs, and these transcript also goes into final output.
+
+Reads are partitioned by looking up some number kmer from its bases, then using these kmer to vote for the best components.
+
+
+***
+
 
 ### CMD\<multi-bridge>
 Given one component (for example component 2) with kmer-reads pair as its input, it builds a de-bruijn graph using the kmer file. CMD\<multi-bridge> then condenses and pre-processes the graph by removing bubbles and suspicuous low abundance leaf nodes. After that it runs multi-bridge algorithm with the graph and the read files, which effectively reduces the number of xnodes within the graph if not all of them.
