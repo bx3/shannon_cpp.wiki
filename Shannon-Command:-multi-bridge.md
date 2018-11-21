@@ -1,5 +1,21 @@
 ## CMD\<multi-bridge>
+For single ended reads
+```
+./Shannon_RNASeq_Cpp multi-bridge -f path_to_kmer_file -l read_length -s path_to_read_file -o output_path
+```
+For pair ended reads
+```
+./Shannon_RNASeq_Cpp multi-bridge -f path_to_kmer_file -i read_length_p1 read_length_p2 -p path_to_read_p1_file path_to_read_p2_file -o output_path
+```
 
+CMD\<multi-bridge> takes two types of files as its input: one kmer file, one/a pair of read files. 
+
+Check more options
+```
+./Shannon_RNASeq_Cpp multi-bridge --help
+```
+***
+### Algorithm description and Output
 First, Shannon builds a de-bruijn graph using the kmer file with each node being a (k-1)mer and each edge being a kmer. Then the graph is trimmed by removing bubbles and suspicious low abundance leaf nodes. After that, it runs multi-bridge algorithm on all xnodes using reads from the read files. It is often the case that, a connected graph is broke into multiple components after multibriding the xnode. So for one component, there will be multiple smaller graph induced by the algorithm after this step. The smaller graphs are then condensed; Shannon detects all cycle path in all graphs and th cycles are broken by removing arbitrary nodes in the loop. The outputs of CMD\<multi-graph> are individual smaller isolated graphs. 
 
 Four files are used to represent the graph.
@@ -15,9 +31,3 @@ read id is used for fetching reads from 'components_dump_reads'
 ```
 ### components_dump_reads
 Shannon dump all its reads and read counts to the file **components_dump_reads/comp{i}**. Each read is associated with a read_id which is used for fetching the supportive reads, discussed in Analysis section
-
-***
-Run command
-```
-./Shannon_RNASeq_Cpp multi-bridge -f path_to_kmer_file -l read_length -s path_to_read_file -o output_path
-```
