@@ -23,7 +23,7 @@ Four directories are create to represent the multiple graphs for component i.
 node{i}   contains node in topological sorted order, where each node has a node ID
 edge{i}   contains numerical ID pair to indicate a directed edge       
 path{i}   contains a path made of a list of node ID (this list has length higher than 2) which covers some reads as indicated by read ID in the same line      
-read{i}   contains a pair of node Id, and which covers some reads specified by the read IDs
+read2{i}   contains a pair of node Id, and which covers some reads specified by the read IDs
 
 where i is an component index, in CMD\<multi-bridge> by default i=-1. But if it is used inside other commands, like CMD\<shannon>, CMD\<multi-graph>, i is set to be the proper component index
 ```
