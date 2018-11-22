@@ -20,7 +20,7 @@ First, Shannon builds a de-bruijn graph using the kmer file with each node being
 
 Four directories are create to represent the multiple graphs for component i.
 ```
-node{i}   contains node in topological sorted order, where each node has a node ID
+node{i}   contains nodes in topological sorted order, where each node has a node ID
 edge{i}   contains numerical ID pair to indicate a directed edge       
 path{i}   contains a path made of a list of node ID (this list has length higher than 2) which covers some reads as indicated by read ID in the same line      
 read2{i}   contains a pair of node Id, and which covers some reads specified by the read IDs
@@ -28,10 +28,16 @@ read2{i}   contains a pair of node Id, and which covers some reads specified by 
 where i is an component index, in CMD\<multi-bridge> by default i=-1. But if it is used inside other commands, like CMD\<shannon>, CMD\<multi-graph>, i is set to be the proper component index
 ```
 
-**NOTE** each directory contains multiple files indexed by 0,1,2..., m{i}-1, where m{i} is the number of isolated smaller graphs. 
+Each directory contains multiple files indexed by 0,1,2..., m{i}-1, where m{i} is the total number of smaller graphs. 
+
+Checkout Sidebar **Graph representation** to see how four files are used to represent the graph.
+
+***
 
 ### singleton nodes
 Sometimes, multi-bridge is so powerful or the graph is very simple, all kmer nodes on graph condense into a single node with very long sequence. This type of singleton node does not need further processing, and it is regarded as a final transcription. All singleton nodes to file **node{i}/single_node_{i}**, where i is the component index.
+
+***
 
 ### components_dump_reads
 Shannon dump all its reads and read counts to the file **components_dump_reads/comp{i}**. Each read is associated with a read_id which is used for fetching the supportive reads, discussed in Analysis section
