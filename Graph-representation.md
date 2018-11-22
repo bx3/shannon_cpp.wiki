@@ -37,7 +37,7 @@ VD  VD  weight  count
 ***
 
 ### Path File
-Every row of path file is a unique path containing more than 2 nodes on the graph. Every path needs to be at least supported by one read. For a read to support a path, it needs to  . Below is a truncated example,
+Every row of the path file is a unique path containing more than 2 nodes on the graph, and also every path in the file needs to be at least supported by one read. A read supports a path, which is a series of nodes, if it traverses all nodes and have exact matches on the spanning region. Below is a truncated example,
 ```
 num_node    VD1 VD2 ... read_counts read_id0    read_id1 ...
 3   1427980 1421284 1420929 17  335394(1)   379812(3)   392481(2)   400743(3)   404527(1)   423693(1)   461460(4)   509290(1)   542499(1)
@@ -47,4 +47,25 @@ num_node    VD1 VD2 ... read_counts read_id0    read_id1 ...
 ```
 1. num_node: number of nodes on the path, must be > 2
 2. VD1, VD2 ... : node_id along the path
+3. read_counts: total number of supportive read
+4. read_id0, read_id0 ... : read_ids of reads which span the path, a number inside '()' represents the read frequency
 
+Path information is used for counting supportive reads, and assist the sparse flow algorithm
+
+***
+
+
+### Reads2 File
+Reads2 file is similar to path file, except that it only accepts path whose length is 2, which is an edge. Then every row of the file represents an edge which are supported by a read. Below is an example,
+```
+VD1 VD2 read_count  read_id0, read_id1 ...
+195146  195386  34  40993(2)    41011(6)    41110(1)    41198(1)    41551(3)    41610(8)    41721(1)    41753(10)   41796(2)
+195146  195029  107 41004(7)    41021(1)    41022(5)    41044(1)    41045(1)    41046(2)    41047(1)    41079(3)    41080(3)    41101(1)    41102(2)    41103(1)    41104(1)    41158(1)    41159(1)    41161(2)    41162(5)    41229(2)    41286(1)    41288(7)    41356(2)    41357(2)    41358(1)    41364(2)    41365(1)    41366(3)    41435(2)    41436(10)   41553(8)    41611(8)    41725(1)    41726(12)   41778(1)    41779(3)    41797(2)    41798(1)
+195633  195635  89  39776(25)   39802(2)    39910(1)    39940(28)   40045(3)    40486(1)    40488(2)    40580(1)    40581(2)    40583(3)    40585(2)    40669(6)    40782(1)    40853(1)    40854(5)    40937(5)    40939(1)
+```
+1. VD1: source node
+2. VD2: target node
+3. read count: number of reads spanning the edge
+4. read_id0, read_id1 ... : read ids, a number inside '()' represents frequency of the read
+
+Reads2 file is used only for counting supportive reads
