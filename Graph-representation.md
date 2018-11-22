@@ -2,6 +2,8 @@
 
 This section explains how Shannon represents a graph using files on disk. After multi-bridge step, one de-bruijn graph is broken into smaller graphs due to multibriding and cycle breaking. Four files are generated for each graph in the filesystem: node, edge, path, reads2.
 
+***
+
 ### Node File
 Within a node file, every row stores information for one node. Below is an truncated example
 ```
@@ -17,6 +19,8 @@ ID  Bases   Count   Read_count  Read_id0
 4. Read_count: number of exactly aligned reads for its bases
 5. Read_id0, Read_id1 ... : it is a list of read id which support (exactly match) the bases, read associated with read_id can be looked up within the file **components_dump_reads/comp{i}**. A number inside '()', following each read_id, is the frequency of the reads within the input read file to the CMD\<multi-bridge>.
 
+***
+
 ### Edge File
 Within an edge file, every row represents an directed edge from VD1 to VD2, (VD stands for vertex descriptor which is a boost graph type). Below is an truncated example ()
 ```
@@ -29,6 +33,8 @@ VD  VD  weight  count
 2. right VD: target vertex descriptor
 3. weight: number of the overlapping bases between two nodes
 4. count: normalized abundance information, which is used for sparse flow
+
+***
 
 ### Path File
 Every row of path file is a unique path containing more than 2 nodes on the graph. Every path needs to be at least supported by one read. For a read to support a path, it needs to  . Below is a truncated example,
