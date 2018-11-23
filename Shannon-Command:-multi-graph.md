@@ -7,7 +7,7 @@ both            run multi-bridge and then sparse-flow on multiple components
 
 ***
 ### multi-graph multi-bridge
-The inputs takes two directories. **kmers_dir** stores all kmer file for all components, and all reads stored under **reads_dir**.
+The inputs takes two directories. **kmers_dir** stores all kmer file for all components, and **reads_dir** for all reads.
 
 ```
 ./Shannon_RNASeq_Cpp multi-graph multi-bridge -l single_read_length -c kmers_dir -r reads_dir -o output_path -t 1 -m 100G
