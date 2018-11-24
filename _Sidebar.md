@@ -1,5 +1,6 @@
   * [Home](./Home)
   * [Download](./Download)
+  * [Input Requirement](./Input-requirement)
   * [Shannon Command](./Shannon-Command)
     * [partition](./Shannon-Command%3A-partition)
     * [multi bridge](./Shannon-Command%3A-multi-bridge)
