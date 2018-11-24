@@ -1,5 +1,5 @@
 ## CMD\<partition>
-Given a large noisy fasta-reads, CMD\<partition> performs error correction, and partitions the reads into multiple components. **Every component has an index**. Each component contains two types of files: kmer and reads file. A kmer file is placed at **output_path/components_kmer**, which holds all error-corrected kmer; several read files are placed at at **output_path/components_reads**, which selectively include original input reads for multibridging on the de-bruijn graph to be built from error-corrected kmer. Note that error-corrected kmer is a subset of all kmers from read file.
+Given a large noisy fasta-reads, CMD\<partition> performs error correction, and partitions the reads into multiple components. **Every component has an index**. Each component is a kmer file plus a list of reads file. For each component, a kmer file is placed under **output_path/components_kmer**, which holds all error-corrected kmer; a list of read files is placed under **output_path/components_reads**, which selectively include original input reads for multibridging on the de-bruijn graph. Reads can contain erroneous kmer, error-corrected kmer file is a subset of kmer in the reads files.
 
 
 For single-ended reads
