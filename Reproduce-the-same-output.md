@@ -1,1 +1,0 @@
-A parameter "random-seed" is supported in "./Shannon_RNASeq_Cpp shannon" to make the reconstructed output completely deterministic for a given dataset. It is also tested that both Centos7.6 and Ubuntu 16.04 produce the same output.
