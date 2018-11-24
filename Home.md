@@ -10,7 +10,7 @@ Following **Download** sidebar on the right to obtain **binary** or **install Sh
 
 ***
 
-See **Shannon Command** sidebar on the right to see all supported operation. For a quick start, see below
+See **Shannon Command** sidebar on the right for a brief introduction. For a quick start, see below
 
 
 ***
