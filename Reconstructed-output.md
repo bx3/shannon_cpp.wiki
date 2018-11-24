@@ -1,38 +1,44 @@
 ## Reconstructed output
-Shannon puts assembled transcriptome into 'reconstructed.fasta' under output directory. Within the output file, there are three types of transcripts: **s_xx_zz**, **comp_xx_graph_yy_zz**, **Contig_zz**. 
+Shannon puts assembled transcriptome into 'reconstructed.fasta' under output directory.  Inside 'reconstructed.fasta', there are three types of transcripts: **s_xx_zz**, **comp_xx_graph_yy_zz**, **Contig_zz**:
 
 * xx is a numeric number giving component index
 * yy is a numeric number giving graph index
 * zz is a numeric number giving transcript index 
 
-**s_xx_zz** and **comp_xx_graph_yy_zz** contain meta information in the header, whereas **Contig_zz** contain no extra information.
+**Contig_zz** transcripts come from a file "contig_filtered.fasta", which is a subset of all filtered contig. See sidebar **partition** for more information.
 
-### Read count (meta information )
+**s_xx_zz** transcripts come from a file "reconstructed_seq.fasta_single", which is a union of all singleton node from all multi-bridged de-bruijn graphs after multi-bridging. See sidebar **multi-bridge** and **multi-graph** for more information.
 
-Read count is a number of supportive reads for a transcript, and supportive reads are reads which all bases need to have perfect matches to a sub-string of the transcript, so it will not allow any mismatches.
+**comp_xx_graph_yy_zz** transcripts come from a file ""reconstructed_seq.fasta_sf", which is a union of all transcripts after sparse-flow. See sidebar **sparse-flow** and **multi-graph** for more information.
 
-For example 
+
+## Header meta information - Supportive read count (the current only meta information)
+
+Only **s_xx_zz** and **comp_xx_graph_yy_zz** contain meta information in the header, and **Contig_zz** contains no extra information.
+
+Supportive read count is a number of supportive reads for a transcript. For a read to support a transcript, all its bases need to have perfect matches to a sub-string of the transcript, so it will not allow any mismatches. For example,
 ```
 >Transcript_1
 GTCTAGCCGCTGGTAATCACTCGATGACCT
-
-supportive reads:
+```
+```
+those reads supportive Transcript_1:
 GTCTAGCCGCTGGTAA
 TCTAGCCGCTGGTAAT
 AATCACTCGATGACCT
-
-non-supportive reads:
+```
+```
+those reads do not support Transcript_1:
 GCCTAGCCGCTGGTAA
 TCTAGGCGCTGGTAAT
 ```
+### how to get supportive read count from header
 
-Only **comp_xx_graph_yy_zz** and **s_xx_zz** contain read count info.
+* For type **s_xx_zz**, read count is included in the '()'
 
-For type **s_xx_zz**, read count is included in the '()'
+* For type **comp_xx_graph_yy_zz**, read count is in the field 'rc_sum'
 
-For type **comp_xx_graph_yy_zz**, read count is in the field 'rc_sum'
-
-for example
+for transcripts below,
 ```
 >s_0_18 VD:1012382(12)
 AAACAAAACAAACAAACGGAACCCAGAAAACAGTGTTGGGAAGAATGTGAAGAAATTGGAACATTGCTGATTGGAATGTATAATAGTGCAGCTGCTGTGGAATTTTATTTAGCTATTTAGCTTGGTAGTTCCTCAATAAGTTAAACATGGAATTACCATATAATTCAGAAATTCCACTGCTATGTGTATATCCCAAAGAACTGAAAATAGGTGTTGAAGCAAAAACGTGTACCTAAATGTCCACAGCAGTACTATTCACAACAGTCAAAAGGTAGAAACAACCCAAGTGTCCACCAACCGGCATCAACTGATGAATGGATAAACAA
@@ -45,7 +51,7 @@ AAAAAAAATTAGCTAGGCGTAGTGGTTGGCACCTATAGTCCCAGCTACTCGGAAGGCTGGGGTGGCCCTTGAAGCCAGGA
 ```
 it says comp_0_graph_5_1 is the 1-st transcript from graph 5 within component 0. It has 172 supportive reads.
 
-### Evaluation on Read count implementation
+### Evaluation on Read count accuracy
 
 97% Read count is accurate within 5% difference against ground truth when read sub-sampling is disabled (i.e. -g=0). When sampling is enabled (e.g. -g=50), many reads are missing due to sampling operation, so the number reported in the header is always smaller than the true value, for now there is no bound for count difference.
 
