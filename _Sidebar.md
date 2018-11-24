@@ -1,5 +1,3 @@
-(
-
   * [Home](./Home)
   * [Shannon Command](./Shannon-Command)
     * [find rep](./Shannon-Command%3A-find-rep)
@@ -10,4 +8,3 @@
   * [Graph representation](./Graph-representation)
   * [Reconstructed output](./Reconstructed-output)
 
-)
