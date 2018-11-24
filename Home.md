@@ -15,6 +15,11 @@ See **Shannon Command** sidebar on the right to see all supported operation. For
 
 ***
 
+Use **Input Requirement** on the sidebar to prepare the data for the run.
+
+***
+
+
 
 Run Shannon on **single-ended** data to reconstruct RNA seq
 ```
