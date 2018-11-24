@@ -1,4 +1,4 @@
-([![npm module]](https://www.npmjs.com/package/github-wiki-sidebar)
+(![npm module](https://www.npmjs.com/package/github-wiki-sidebar)
 
   * [Home](./Home)
   * [Shannon Command](./Shannon-Command)
