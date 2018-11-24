@@ -61,7 +61,21 @@ Checkout other usages on the sidebar.
 **-o** When processing a fasta file for the first time, it is suggested to set the output_path to a non-existant new directory while working with command line. However, if a user wants to re-run the assembly with the same input file but different parameters, it is fine to use the same output directory, Shannon can automatically detect previously generated jellyfish file and sorted kmer file and load them. However, when kmer length is the changed parameter, the jellyfish file becomes invalid and hence a new output directory is needed.
 
 
+***
 
+Version: 0.1.0
+
+***
+
+Author: Bowen Xue
+
+***
+
+Acknowledgements: Sreeram Kannon
+
+***
+
+License: [GPL 3.0](https://www.gnu.org/licenses/gpl-3.0-standalone.html).
 
 
 
