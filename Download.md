@@ -3,44 +3,64 @@
 
 1. To get software, first clone the repo to your desired directory 
 ```
-git clone https://github.com/bx3/Shannon_Cpp_RNA_seq.git path_to_your_dir
+git clone https://github.com/bx3/Shannon_Cpp_RNA_seq.git path_to_Shannon_dir
 
-where you specify **path_to_your_dir**
+where you specify **path_to_Shannon_dir**
 ```
 
 
-2. If you want to use an pre-compiled binary, follow step 3 and 4; If you want to compile Shannon on local machine, go to [Compile Shannon](#Compile-Shannon-(skip-this-part-if-use-binary-file))
+2. If you want to use an pre-compiled binary, follow step 3 and 4; If you want to compile Shannon on local machine, go to 
+[Compile Shannon](#Compile-Shannon)
 
 3. Then download the latest binary file, **Shannon_Cpp_RNA_seq**, from [release](https://github.com/bx3/Shannon_Cpp_RNA_seq/releases)
 
 4. make sure **Shannon_Cpp_RNA_seq** is executable, and save it to the cloned directory ,by using the following command
 ```
 chmod +x Shannon_Cpp_RNA_seq 
-mv Shannon_Cpp_RNA_seq path_to_your_dir
+mv Shannon_Cpp_RNA_seq path_to_Shannon_dir
 ```
 
 You still need to install Jellyfish as an addition requirement
 ***
 
-### Get required additional software 
-#### Jellyfish (version 2) 
-tested on 2.2.9, but any higher 2.x.x would work).
+### Get one additional software 
+#### Jellyfish (skip this part if already have Jellyfish 2) 
+* Obtaining a jellyfish version 2.2.10 release, https://github.com/gmarcais/Jellyfish/releases/download/v2.2.10/jellyfish-2.2.10.tar.gz, or any higher version, then extract and 
 
-Obtaining a jellyfish version 2.x.x release [here](https://github.com/gmarcais/Jellyfish/releases), then follow installation instructions from [jellyfish](http://www.genome.umd.edu/jellyfish.html)
+```
+tar -xzvf jellyfish-2.2.10.tar.gz
+cd jellyfish-2.2.10/
 
-Jellyfish binary should be callable at any directories by adding it to environmental path. It should be done properly while Jellyfish installation if prefix is not manually configured.
+./configure
+make
+sudo make install
+```
+After installing jellyfish, test if it is callable at any directories by typing 
+```
+jellyfish
+```
+on the command line, and it should show the following
+```
+Too few arguments
+Usage: jellyfish <cmd> [options] arg...
+Where <cmd> is one of: count, bc, info, stats, histo, dump, merge, query, cite, mem, jf.
+Options:
+  --version        Display version
+  --help           Display this message
+```
+You can refer to Jellyfish[main website](http://www.genome.umd.edu/jellyfish.html) for more info
 
 ***
 ### Test Shannon
-After Jellyfish is installed, and after obtaining a Shannon binary either by downloading from release or by compiling,
+After getting both Jellyfish and Shannon,
 
-User can run sample test datasets to verify if Shannon runs properly, by taking following step: 
+User can test if Shannon runs properly
 ```
-cd analysis
+cd path_to_Shannon_dir/analysis
 ./validate_installation.py
 ```
 
-If Shannon runs properly, you should see the following in the terminal:
+If everything is installed correctly, you should see the following messages in the terminal:
 ```
 ('Shannon reconstructed transcriptomes for', '../sample/sample_output/single_out/reconstructed_seq.fasta')
 ************************************
@@ -51,15 +71,9 @@ Shannon passes: for single end reads
 Shannon passes: for paired end reads
 ```
 
-./validate_installation.py needs python 2, which you can install using
-```
-sudo apt install python2.7 python-pip
-```
-
-
 ***
 
-## Compile Shannon (skip this part if use binary file)
+## Compile Shannon (skip this part if use binary file)<a id="Compile-Shannon"></a>
 * install python
     * sudo apt install python2.7 python-pip
 * Install METIS
