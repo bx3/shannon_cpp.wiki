@@ -48,10 +48,29 @@ Options:
   --version        Display version
   --help           Display this message
 ```
+
+If you see error like following
+```
+jellyfish: error while loading shared libraries: libjellyfish-2.0.so.2: cannot open shared object file: No such file or directory
+```
+Jellyfish complains that it cannot find the location for a shared library, you can fix by opening the **~/.profile**
+
+Then add the following line to the end of the file
+```
+LD_LIBRARY_PATH="$LD_LIBRARY_PATH:/usr/local/lib"
+```
+
+Then save it and run 
+```
+source ~/.profile
+```
+
+If you cannot find **~/.profile**, you can save it to **~/.bashrc**
+
 You can refer to Jellyfish [main website](http://www.genome.umd.edu/jellyfish.html) for more info
 
 ***
-### Test Shannon
+### Test Shannon<a id="Test-Shannon"></a>
 After getting both Jellyfish and Shannon,
 
 User can test if Shannon runs properly
@@ -70,6 +89,8 @@ Shannon passes: for single end reads
 ************************************
 Shannon passes: for paired end reads
 ```
+
+Done!
 
 ***
 
@@ -110,4 +131,6 @@ After all, go to the main directory containing CMakeList.txt
     cmake .
     make
 ```
+
+Done Installation! you can go to the [Test Shannon](#Test-Shannon)
 
