@@ -5,17 +5,17 @@ This is a **C++** implementatin for the work **ShannonRNA: an Information-Optima
 ***
 
 
-Following **Download** sidebar on the right to obtain **binary** or **install Shannon**
+Following [Download](https://github.com/bx3/Shannon_Cpp_RNA_seq/wiki/Download) sidebar on the right to obtain **binary** or **install Shannon**
 
 
 ***
 
-See **Shannon Command** sidebar on the right for a brief introduction. For a quick start, see below
+Use [Shannon Command](https://github.com/bx3/Shannon_Cpp_RNA_seq/wiki/Shannon-Command) sidebar on the right for a brief algorithmic introduction on this pipeline. For a quick start, see below
 
 
 ***
 
-Use **Input Requirement** on the sidebar to prepare the data for the run.
+Use [Input Requirement](https://github.com/bx3/Shannon_Cpp_RNA_seq/wiki/Input-requirement) on the sidebar to prepare the data for the run.
 
 ***
 
@@ -36,7 +36,7 @@ Run Shannon on **paired-ended** data to reconstruct RNA seq
 
 ***
 
-See **Reconstructed output** sidebar to understand the output transcriptome at "output_dir/reconstructed_seq.fasta".
+See [Reconstructed output](https://github.com/bx3/Shannon_Cpp_RNA_seq/wiki/Reconstructed-output) sidebar to understand the output transcriptome at "output_dir/reconstructed_seq.fasta".
 
 Checkout other usages on the sidebar.
 
