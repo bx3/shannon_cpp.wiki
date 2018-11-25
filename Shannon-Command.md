@@ -1,5 +1,5 @@
 # Brief Introduction
-type **Shannon_RNASeq_Cpp** on command line to see all options (prompts pasted below)
+type **./Shannon_RNASeq_Cpp** on command line to see all options (prompts pasted below)
 
 ```
 Usage: Shannon_D_RNA_seq <CMD> arguments
