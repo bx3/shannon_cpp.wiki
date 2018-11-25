@@ -5,17 +5,17 @@ This is a **C++** implementatin for the work **ShannonRNA: an Information-Optima
 ***
 
 
-Following [Download](https://github.com/bx3/Shannon_Cpp_RNA_seq/wiki/Download) sidebar on the right to obtain **binary** or **install Shannon**
+Following [Download](https://github.com/bx3/Shannon_Cpp_RNA_seq/wiki/Download) sidebar on the right to get Shannon
 
 
 ***
 
-Use [Shannon Command](https://github.com/bx3/Shannon_Cpp_RNA_seq/wiki/Shannon-Command) sidebar on the right for a brief algorithmic introduction on this pipeline. For a quick start, see below
+Use [Shannon Command](https://github.com/bx3/Shannon_Cpp_RNA_seq/wiki/Shannon-Command) for a brief algorithmic introduction on this pipeline. For a quick start, see below
 
 
 ***
 
-Use [Input Requirement](https://github.com/bx3/Shannon_Cpp_RNA_seq/wiki/Input-requirement) on the sidebar to prepare the data for the run.
+Use [Input Requirement](https://github.com/bx3/Shannon_Cpp_RNA_seq/wiki/Input-requirement) to prepare the data for the run.
 
 ***
 
@@ -31,7 +31,6 @@ Run Shannon on **single-ended** data to reconstruct RNA seq
 Run Shannon on **paired-ended** data to reconstruct RNA seq
 ```
 ./Shannon_RNASeq_Cpp shannon -i read_length_1 read_length_2 -p path_to_pair_ended_read_1 path_to_pair_ended_read_2 -o output_dir -t 1 -g 50 -m 100G -u 4
-
 ```
 
 ***
