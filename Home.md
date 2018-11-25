@@ -10,39 +10,40 @@ Following [Download](https://github.com/bx3/Shannon_Cpp_RNA_seq/wiki/Download) s
 
 ***
 
-Use [Shannon Command](https://github.com/bx3/Shannon_Cpp_RNA_seq/wiki/Shannon-Command) for a brief algorithmic introduction on this pipeline. For a quick start, see below
 
-
-***
-
-Use [Input Requirement](https://github.com/bx3/Shannon_Cpp_RNA_seq/wiki/Input-requirement) to prepare the data for the run.
+Prepare data for running, see [Input Requirement](https://github.com/bx3/Shannon_Cpp_RNA_seq/wiki/Input-requirement)
 
 ***
 
-
-
-Run Shannon on **single-ended** data to reconstruct RNA seq
+Run Shannon on **single-ended** data
 ```
 ./Shannon_RNASeq_Cpp shannon -l read_length -s path_to_single_ended_read -o output_path -t 1 -g 50 -m 100G -u 4
 ```
 
 
 
-Run Shannon on **paired-ended** data to reconstruct RNA seq
+Run Shannon on **paired-ended** data
 ```
 ./Shannon_RNASeq_Cpp shannon -i read_length_1 read_length_2 -p path_to_pair_ended_read_1 path_to_pair_ended_read_2 -o output_dir -t 1 -g 50 -m 100G -u 4
 ```
 
+See [important argument](#important-argument) to know the command line
+
 ***
 
-Use [Reconstructed output](https://github.com/bx3/Shannon_Cpp_RNA_seq/wiki/Reconstructed-output) to understand the output transcriptome at "output_dir/reconstructed_seq.fasta".
+For a brief algorithmic introduction on this pipeline, use [Shannon Command](https://github.com/bx3/Shannon_Cpp_RNA_seq/wiki/Shannon-Command) 
+
+
+***
+
+
+To understand the output transcriptome at "output_dir/reconstructed_seq.fasta", Use [Reconstructed output](https://github.com/bx3/Shannon_Cpp_RNA_seq/wiki/Reconstructed-output)
 
 Checkout other usages on the sidebar.
 
 ***
 
-
-## important argument explained
+## important argument<a id="important-argument"></a>
 
 **-t** specifies the number of running processes (1 threads per process).
 
