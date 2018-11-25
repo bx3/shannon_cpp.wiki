@@ -48,7 +48,7 @@ Options:
   --version        Display version
   --help           Display this message
 ```
-You can refer to Jellyfish[main website](http://www.genome.umd.edu/jellyfish.html) for more info
+You can refer to Jellyfish [main website](http://www.genome.umd.edu/jellyfish.html) for more info
 
 ***
 ### Test Shannon
