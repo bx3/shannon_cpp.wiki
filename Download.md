@@ -1,13 +1,25 @@
 ## Get Shannon
-**Shannon Cpp RNA seq** is supported for Linux operating system, and has been tested on Ubuntu 16.04 and Centos 7.3. 
+**Shannon Cpp RNA seq** is supported on Linux OS (not Mac OS or Windows), and has been tested on Ubuntu 16.04 and Centos 7.3. 
 
-To get software, first clone the repo
+1. To get software, first clone the repo to your desired directory 
 ```
-git clone https://github.com/bx3/Shannon_Cpp_RNA_seq.git
+git clone https://github.com/bx3/Shannon_Cpp_RNA_seq.git path_to_your_dir
+
+where you specify **path_to_your_dir**
 ```
 
-Then download the latest binary file from release and save it to the cloned directory; OR go to compile installation section in the end.
 
+2. If you want to use an pre-compiled binary, follow step 3 and 4; If you want to compile Shannon on local machine, go to [Compile Shannon](#Compile-Shannon-(skip-this-part-if-use-binary-file))
+
+3. Then download the latest binary file, **Shannon_Cpp_RNA_seq**, from [release](https://github.com/bx3/Shannon_Cpp_RNA_seq/releases)
+
+4. make sure **Shannon_Cpp_RNA_seq** is executable, and save it to the cloned directory ,by using the following command
+```
+chmod +x Shannon_Cpp_RNA_seq 
+mv Shannon_Cpp_RNA_seq path_to_your_dir
+```
+
+You still need to install Jellyfish as an addition requirement
 ***
 
 ### Get required additional software 
@@ -47,7 +59,7 @@ sudo apt install python2.7 python-pip
 
 ***
 
-## Compiling Shannon (skip the rest if want to use binary file)
+## Compile Shannon (skip this part if use binary file)
 * install python
     * sudo apt install python2.7 python-pip
 * Install METIS
