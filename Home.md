@@ -36,7 +36,7 @@ Run Shannon on **paired-ended** data to reconstruct RNA seq
 
 ***
 
-See [Reconstructed output](https://github.com/bx3/Shannon_Cpp_RNA_seq/wiki/Reconstructed-output) sidebar to understand the output transcriptome at "output_dir/reconstructed_seq.fasta".
+Use [Reconstructed output](https://github.com/bx3/Shannon_Cpp_RNA_seq/wiki/Reconstructed-output) to understand the output transcriptome at "output_dir/reconstructed_seq.fasta".
 
 Checkout other usages on the sidebar.
 
