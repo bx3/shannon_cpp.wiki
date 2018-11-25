@@ -90,7 +90,7 @@ Shannon passes: for single end reads
 Shannon passes: for paired end reads
 ```
 
-Done!
+Done this page!
 
 ***
 
