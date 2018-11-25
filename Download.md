@@ -3,21 +3,21 @@
 
 1. To get software, first clone the repo to your desired directory 
 ```
-git clone https://github.com/bx3/Shannon_Cpp_RNA_seq.git path_to_Shannon_dir
+git clone https://github.com/bx3/Shannon_Cpp_RNA_seq.git your_path_to_Shannon_dir
 
-where you specify **path_to_Shannon_dir**
+where you specify **your_path_to_Shannon_dir**
 ```
 
 
 2. If you want to use an pre-compiled binary, follow step 3 and 4; If you want to compile Shannon on local machine, go to 
 [Compile Shannon](#Compile-Shannon)
 
-3. Then download the latest binary file, **Shannon_Cpp_RNA_seq**, from [release](https://github.com/bx3/Shannon_Cpp_RNA_seq/releases)
+3. Then download the latest binary file, **Shannon_RNASeq_Cpp**, from [release](https://github.com/bx3/Shannon_Cpp_RNA_seq/releases)
 
-4. make sure **Shannon_Cpp_RNA_seq** is executable, and save it to the cloned directory ,by using the following command
+4. make sure **Shannon_RNASeq_Cpp** is executable, and save it to the cloned directory ,by using the following command
 ```
-chmod +x Shannon_Cpp_RNA_seq 
-mv Shannon_Cpp_RNA_seq path_to_Shannon_dir
+chmod +x Shannon_RNASeq_Cpp
+mv Shannon_RNASeq_Cpp your_path_to_Shannon_dir
 ```
 
 You still need to install Jellyfish as an addition requirement
@@ -75,7 +75,7 @@ After getting both Jellyfish and Shannon,
 
 User can test if Shannon runs properly
 ```
-cd path_to_Shannon_dir/analysis
+cd your_path_to_Shannon_dir/analysis
 ./validate_installation.py
 ```
 
