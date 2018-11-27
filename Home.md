@@ -69,7 +69,7 @@ Author: Bowen Xue
 
 ***
 
-Acknowledgements: Sreeram Kannan
+Acknowledgements: Sreeram Kannan, Lior Pachter and David Tse
 
 ***
 
