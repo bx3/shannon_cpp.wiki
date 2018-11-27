@@ -2,4 +2,4 @@
 
 2. better find-reps module
 
-3. Better read partition module
+3. Better read partition module, I think a supervised learning method would work
