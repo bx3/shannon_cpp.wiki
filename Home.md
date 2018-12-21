@@ -11,7 +11,7 @@ Follow [Download](https://github.com/bx3/Shannon_Cpp_RNA_seq/wiki/Download) side
 ***
 
 
-To prepare data for running see [Input Requirement](https://github.com/bx3/Shannon_Cpp_RNA_seq/wiki/Input-requirement)
+To prepare fasta input see [Input Requirement](https://github.com/bx3/Shannon_Cpp_RNA_seq/wiki/Input-requirement)
 
 ***
 
@@ -35,7 +35,7 @@ find output transcriptome at "output_dir/reconstructed_seq.fasta", for more deta
 
 ***
 
-For a brief algorithmic introduction see[Shannon Command](https://github.com/bx3/Shannon_Cpp_RNA_seq/wiki/Shannon-Command) 
+For a brief algorithmic introduction see [Shannon Command](https://github.com/bx3/Shannon_Cpp_RNA_seq/wiki/Shannon-Command) 
 
 ***
 
