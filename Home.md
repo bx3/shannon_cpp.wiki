@@ -29,15 +29,13 @@ Run Shannon on **paired-ended** data with
 
 See [important argument](#important-argument) for command line instructions
 
+find output transcriptome at "output_dir/reconstructed_seq.fasta", for more detail see [Reconstructed output](https://github.com/bx3/Shannon_Cpp_RNA_seq/wiki/Reconstructed-output)
+
+
+
 ***
 
 For a brief algorithmic introduction see[Shannon Command](https://github.com/bx3/Shannon_Cpp_RNA_seq/wiki/Shannon-Command) 
-
-
-***
-
-
-To examine the output transcriptome at "output_dir/reconstructed_seq.fasta" use [Reconstructed output](https://github.com/bx3/Shannon_Cpp_RNA_seq/wiki/Reconstructed-output)
 
 ***
 
