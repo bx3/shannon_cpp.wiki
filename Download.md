@@ -124,6 +124,10 @@ Done this page!
 * Syrupy -- https://github.com/jeetsukumaran/Syrupy
     * used for memory profiling
     * No action needed, already included
+* Rcorrector -- https://github.com/mourisl/Rcorrector
+    * git clone https://github.com/mourisl/rcorrector.git
+    * cd Rcorrector
+    * make
 
 ### Compiling
 After all, go to the main directory containing CMakeList.txt
