@@ -158,7 +158,7 @@ Please refer to wiki [Input Requirement](https://github.com/bx3/Shannon_Cpp_RNA_
 
 ### Quick Run <a id='start'></a>
 
-Shannon supports single-end, pair-end read input. Use following commands to call the entire Shannon pipeline. See wiki [Shannon Command](https://github.com/bx3/Shannon_Cpp_RNA_seq/wiki/Shannon-Command) for brief algorithmic introduction and advanced usage.
+Shannon supports single-end, pair-end read input. Use following commands to call the entire Shannon pipeline. See wiki [Shannon Command](https://github.com/bx3/Shannon_Cpp_RNA_seq/wiki/Shannon-Command) for brief algorithmic introduction and advanced usage. By default, Shannon runs a software, Rcorrector, as an initial step for error correction. User can turn it off by '--pre_correct_read false'.
 
 1. For **single-end** reads:
 ```
