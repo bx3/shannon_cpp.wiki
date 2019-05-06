@@ -100,15 +100,6 @@ source ~/.profile
 ```
 _You shall replace above```/path/to/shannon/dir/```, ```/link/to/Shannon_RNASeq_Cpp``` with actual path or link._
 
-**Third step: setup Rcorrector.**
-
-1. Clone repo to a target directory:
-```
-git clone https://github.com/mourisl/Rcorrector.git /path/to/shannon/dir/
-```
-2. make sure rcorrector repo resides on the same directory level as CMakeList.txt
-3. cd Rcorrector && make
-
 **Last step: verify installation.**
 
 1. Go to Shannon's analysis directory and verify installation.
