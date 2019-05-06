@@ -100,7 +100,7 @@ source ~/.profile
 ```
 _You shall replace above```/path/to/shannon/dir/```, ```/link/to/Shannon_RNASeq_Cpp``` with actual path or link._
 
-**Third step: setup Shannon.**
+**Third step: setup Rcorrector.**
 
 1. Clone repo to a target directory:
 ```
