@@ -98,6 +98,15 @@ mv Shannon_RNASeq_Cpp /path/to/shannon/dir/
 echo "export PATH=\"/path/to/shannon/dir/:\$PATH\"" >> ~/.profile
 source ~/.profile
 ```
+5. You need to add environmental variable **SHANNON_RNA_SEQ_PATH** to your shell, for running the default Rcorrector software, by adding the following line into the file **~/.profile**
+```
+export SHANNON_RNA_SEQ_PATH="/path/to/shannon/dir/"
+```
+then run 
+```
+source ~/.profile
+```
+
 _You shall replace above```/path/to/shannon/dir/```, ```/link/to/Shannon_RNASeq_Cpp``` with actual path or link._
 
 **Last step: verify installation.**
