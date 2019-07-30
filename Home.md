@@ -106,7 +106,10 @@ then run
 ```
 source ~/.profile
 ```
-
+then 
+```
+cd Rcorrector & make
+```
 _You shall replace above```/path/to/shannon/dir/```, ```/link/to/Shannon_RNASeq_Cpp``` with actual path or link._
 
 **Last step: verify installation.**
